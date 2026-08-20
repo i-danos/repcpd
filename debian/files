@@ -1,0 +1,3 @@
+repcpd-dbgsym_20160911-0vyatta2_amd64.deb debug optional automatic=yes
+repcpd_20160911-0vyatta2_amd64.buildinfo net optional
+repcpd_20160911-0vyatta2_amd64.deb net optional

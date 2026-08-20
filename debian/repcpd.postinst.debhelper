@@ -1,0 +1,17 @@
+# Automatically added by dh_systemd_enable/13.24.2
+if [ "$1" = "configure" ] || [ "$1" = "abort-upgrade" ] || [ "$1" = "abort-deconfigure" ] || [ "$1" = "abort-remove" ] ; then
+	if deb-systemd-helper debian-installed 'repcpd.service'; then
+		# The following line should be removed in trixie or trixie+1
+		deb-systemd-helper unmask 'repcpd.service' >/dev/null || true
+
+		if deb-systemd-helper --quiet was-enabled 'repcpd.service'; then
+			# Create new symlinks, if any.
+			deb-systemd-helper enable 'repcpd.service' >/dev/null || true
+		fi
+	fi
+
+	# Update the statefile to add new symlinks (if any), which need to be cleaned
+	# up on purge. Also remove old symlinks.
+	deb-systemd-helper update-state 'repcpd.service' >/dev/null || true
+fi
+# End automatically added section
