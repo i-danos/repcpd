@@ -10,11 +10,13 @@
 
 static int backend_new(const char *name)
 {
+	(void)name;
 	return 0;
 }
 
 static void backend_flush(const char *name)
 {
+	(void)name;
 }
 
 static int backend_append(const char *name, int proto,
@@ -23,6 +25,12 @@ static int backend_append(const char *name, int proto,
 			  const struct sa *int_addr,
 			  const char *descr)
 {
+	(void)name;
+	(void)proto;
+	(void)ext_addr;
+	(void)ext_ifname;
+	(void)int_addr;
+	(void)descr;
 	return 0;
 }
 
@@ -32,6 +40,12 @@ static void backend_delete(const char *name, int proto,
 			   const struct sa *int_addr,
 			   const char *descr)
 {
+	(void)name;
+	(void)proto;
+	(void)ext_addr;
+	(void)ext_ifname;
+	(void)int_addr;
+	(void)descr;
 }
 
 static struct backend be = {

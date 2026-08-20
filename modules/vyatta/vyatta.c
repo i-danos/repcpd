@@ -62,6 +62,8 @@ static int prefix_handler(const struct pl *pl, void *arg)
 	char *sep;
 	int len;
 	int err;
+
+	(void)arg;
 	int i;
 
 	debug("prefix: %r\n", pl);
@@ -163,6 +165,8 @@ static void tp_destructor(void *arg)
 static int thirdparty_if_handler(const struct pl *pl, void *arg)
 {
 	struct tp_interface *tp;
+
+	(void)arg;
 
 	debug("thirdparty: %r\n", pl);
 

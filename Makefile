@@ -13,13 +13,9 @@ VERSION   := $(VER_MAJOR).$(VER_MINOR).$(VER_PATCH)
 
 # PCP modules
 MODULES	  := announce
-MODULES   += map
-MODULES   += peer
-
-MODULES   += proxy
+MODULES   += vyatta
 
 # backend modules
-MODULES	  += iptables
 
 # deployment modules
 MODULES	  += syslog
@@ -53,14 +49,12 @@ LIBDIR  := $(PREFIX)/lib
 endif
 MOD_PATH:= $(LIBDIR)/$(PROJECT)/modules
 CFLAGS	+= -I$(LIBRE_INC) -Iinclude
-CFLAGS  += -I$(SYSROOT)/local/include/rew
+CFLAGS  += -Werror
 BIN	:= $(PROJECT)$(BIN_SUFFIX)
 MOD_BINS:= $(patsubst %,%.so,$(MODULES))
 APP_MK	:= src/srcs.mk
 MOD_MK	:= $(patsubst %,modules/%/module.mk,$(MODULES))
 MOD_BLD	:= $(patsubst %,$(BUILD)/modules/%,$(MODULES))
-
-LIBS	+= -lrew
 
 include $(APP_MK)
 include $(MOD_MK)
@@ -77,7 +71,7 @@ $(BIN): $(OBJS)
 ifneq ($(GPROF),)
 	@$(LD) $(LFLAGS) $(APP_LFLAGS) $^ ../re/libre.a $(LIBS) -o $@
 else
-	@$(LD) $(LFLAGS) $(APP_LFLAGS) $^ -L$(LIBRE_SO) -lre $(LIBS) -o $@
+	@$(LD) $(LFLAGS) $(APP_LFLAGS) $^ -lre $(LIBS) -o $@
 endif
 
 $(BUILD)/%.o: %.c $(BUILD) Makefile $(APP_MK)
