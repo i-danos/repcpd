@@ -62,9 +62,9 @@ static int prefix_handler(const struct pl *pl, void *arg)
 	char *sep;
 	int len;
 	int err;
+	int i;
 
 	(void)arg;
-	int i;
 
 	debug("prefix: %r\n", pl);
 
