@@ -8,6 +8,9 @@ Build-Depends:
  libczmq-dev,
  libjson-c-dev,
  libre-dev,
+ liblzma-dev,
+ libssl-dev,
+ zlib1g-dev,
  libvplaned-dev,
  pkg-config
 Standards-Version: 4.3.0
